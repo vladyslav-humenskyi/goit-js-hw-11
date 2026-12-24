@@ -197,13 +197,6 @@ body {
   margin: 0;
 }
 
-.iziToast.iziToast-color-red > .iziToast-body .iziToast-icon.ico-error {
-  width: 24px;
-  height: 24px;
-  margin-top: -12px;
-  background: url('../img/x-octagon.svg') no-repeat center / 24px 24px;
-}
-
 .iziToast.iziToast-color-red > .iziToast-body .iziToast-title,
 .iziToast.iziToast-color-red > .iziToast-body .iziToast-message {
   margin: 0;
@@ -218,7 +211,6 @@ body {
 .iziToast.iziToast-color-red > .iziToast-close {
   width: 56px;
   opacity: 1;
-  background: url('../img/x-close.svg') no-repeat center / 16px 16px;
 }
 
 .iziToast.iziToast-color-red > .iziToast-progressbar {
