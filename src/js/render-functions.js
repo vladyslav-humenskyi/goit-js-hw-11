@@ -29,7 +29,7 @@ export function createGallery(images) {
         downloads,
       }) => {
         return `<li class="gallery-item">
-                <a class="gallery-link" href="${largeImageURL}">
+                <a class="gallery-link" href="${largeImageURL}" data-description="${escapeAttr(tags)}">
                     <img
                     class="gallery-image"
                     src="${webformatURL}"
