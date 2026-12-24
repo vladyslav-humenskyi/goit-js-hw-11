@@ -1,3 +1,13 @@
+:root {
+  --font-family: 'Montserrat', sans-serif;
+  --color-text: #2e2f42;
+  --color-placeholder: #808080;
+  --color-accent: #4e75ff;
+  --color-accent-hover: #6c8cff;
+  --color-error: #ef4040;
+  --transition: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
 *,
 *::before,
 *::after {
@@ -6,5 +16,216 @@
 
 body {
   margin: 0;
-  font-family: system-ui, sans-serif;
+  font-family: var(--font-family);
+  color: var(--color-text);
+}
+
+/* Search form */
+.form {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 36px 16px 0;
+  margin-bottom: 32px;
+}
+
+/* Search input: normal / hover / focus */
+.form label {
+  display: flex;
+  flex: 0 1 272px;
+  min-width: 0;
+}
+
+.form input {
+  width: 100%;
+  height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-placeholder);
+  border-radius: 4px;
+  background-color: #fff;
+  outline: none;
+
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 150%;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+  transition: border-color var(--transition);
+}
+
+.form input::placeholder {
+  color: var(--color-placeholder);
+}
+
+.form input:hover {
+  border-color: #000;
+}
+
+.form input:focus {
+  border-color: var(--color-accent);
+}
+
+/* Button: normal / hover */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  height: 40px;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--color-accent);
+  cursor: pointer;
+
+  font-family: var(--font-family);
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 150%;
+  letter-spacing: 0.04em;
+  color: #fff;
+  transition: background-color var(--transition);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  background-color: var(--color-accent-hover);
+}
+
+.btn:disabled {
+  background-color: var(--color-accent);
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Gallery */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 360px));
+  justify-content: center;
+  gap: 24px;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 16px 32px;
+  list-style: none;
+}
+
+.gallery-item {
+  width: 100%;
+  border: 1px solid var(--color-placeholder);
+  background-color: #fff;
+}
+
+.gallery-link {
+  display: block;
+}
+
+.gallery-image {
+  display: block;
+  width: 100%;
+  height: 152px;
+  object-fit: cover;
+}
+
+.info {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 20px;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 200%;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+}
+
+.info-label {
+  font-weight: 600;
+  line-height: 133%;
+}
+
+.loader {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 150%;
+  letter-spacing: 0.04em;
+  color: var(--color-text);
+}
+
+.is-hidden {
+  display: none;
+}
+
+/* iziToast error alert */
+@media only screen and (min-width: 568px) {
+  /* 36px from top/right edges, aligned with the search form (31px + 5px toast margin) */
+  .iziToast-wrapper.iziToast-wrapper-topRight {
+    padding: 31px 36px;
+  }
+
+  .iziToast.iziToast-color-red,
+  .iziToast.iziToast-color-red::after {
+    border-radius: 4px;
+  }
+}
+
+.iziToast.iziToast-color-red {
+  max-width: 432px;
+  min-height: 88px;
+  padding: 20px 56px 20px 0;
+  border-radius: 4px;
+  background: var(--color-error);
+  border-color: var(--color-error);
+}
+
+.iziToast.iziToast-color-red > .iziToast-body {
+  margin-left: 20px;
+}
+
+.iziToast.iziToast-color-red > .iziToast-body .iziToast-texts {
+  margin: 0;
+}
+
+.iziToast.iziToast-color-red > .iziToast-body .iziToast-icon.ico-error {
+  width: 24px;
+  height: 24px;
+  margin-top: -12px;
+  background: url('../img/x-octagon.svg') no-repeat center / 24px 24px;
+}
+
+.iziToast.iziToast-color-red > .iziToast-body .iziToast-title,
+.iziToast.iziToast-color-red > .iziToast-body .iziToast-message {
+  margin: 0;
+  font-family: var(--font-family);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 150%;
+  letter-spacing: 0.5px;
+  color: #fafafb;
+}
+
+.iziToast.iziToast-color-red > .iziToast-close {
+  width: 56px;
+  opacity: 1;
+  background: url('../img/x-close.svg') no-repeat center / 16px 16px;
+}
+
+.iziToast.iziToast-color-red > .iziToast-progressbar {
+  background: #ffbebe;
+}
+
+.iziToast.iziToast-color-red > .iziToast-progressbar > div {
+  height: 2px;
+  background: #b51b1b;
 }
